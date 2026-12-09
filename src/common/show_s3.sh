@@ -9,5 +9,5 @@ for prefix in raw silver gold reports; do
   echo "===== s3://$LAB_BUCKET_NAME/$PROJECT_PREFIX/$prefix/"
   # _SUCCESS files are empty markers written by Spark, they only add noise
   aws s3 --profile 'default' ls "s3://$LAB_BUCKET_NAME/$PROJECT_PREFIX/$prefix/" --recursive --human-readable --summarize \
-    | grep -v "_SUCCESS"
+    | grep -v "_SUCCESS" || true
 done
