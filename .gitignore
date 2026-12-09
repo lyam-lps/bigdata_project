@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+s3.env
+*.env
+spark-warehouse/
+metastore_db/
+derby.log
+data/
