@@ -1,0 +1,94 @@
+# Ingestion of the raw data into s3://<bucket>/project/raw/
+# - initContainer "download": fetches the 3 files from GitHub at a fixed commit, so that a rerun
+#   gets exactly the same bytes, and writes their size and SHA-256 in MANIFEST.txt
+# - container "upload": copies the files, unchanged, to the bucket
+# The files are too big for a ConfigMap (1 MiB max, the confirmed cases file is 1.8 MB), so the
+# two containers share them through an emptyDir volume instead.
+# The "s3-config" ConfigMap and "s3-credentials" Secret are created by src/ingest/run_ingest.sh.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: covid-sources
+data:
+  SOURCE_COMMIT: "4360e50239b4eb6b22f3a1759323748f36752177"
+  SOURCE_BASE: "https://raw.githubusercontent.com/CSSEGISandData/COVID-19"
+  RAW_PREFIX: "project/raw"
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ingest-raw
+  labels:
+    app: bigdata-project
+    step: ingest
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: bigdata-project
+        step: ingest
+    spec:
+      restartPolicy: Never
+      volumes:
+        - name: staging
+          emptyDir:
+            sizeLimit: 50Mi
+      initContainers:
+        - name: download
+          image: curlimages/curl:8.11.1
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -eu
+              cd /staging
+              B="$SOURCE_BASE/$SOURCE_COMMIT/csse_covid_19_data"
+              for f in csse_covid_19_time_series/time_series_covid19_confirmed_global.csv \
+                       csse_covid_19_time_series/time_series_covid19_deaths_global.csv \
+                       UID_ISO_FIPS_LookUp_Table.csv; do
+                echo "download $B/$f"
+                curl -fsSL --retry 3 -o "$(basename "$f")" "$B/$f"
+              done
+              {
+                echo "source_commit=$SOURCE_COMMIT"
+                echo "downloaded_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+                for f in *.csv; do
+                  echo "$(sha256sum "$f" | cut -d' ' -f1) $(wc -c < "$f") $f"
+                done
+              } > MANIFEST.txt
+              cat MANIFEST.txt
+          envFrom:
+            - configMapRef:
+                name: covid-sources
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits: { memory: 64Mi }
+          volumeMounts:
+            - name: staging
+              mountPath: /staging
+      containers:
+        - name: upload
+          image: amazon/aws-cli:2.22.35
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -eu
+              echo "job started $(date -u +%Y-%m-%dT%H:%M:%SZ) namespace=$LAB_BUCKET_NAME"
+              aws s3 cp /staging/ "s3://$LAB_BUCKET_NAME/$RAW_PREFIX/" --recursive --exclude "*" \
+                --include "*.csv" --include "MANIFEST.txt"
+              aws s3 ls "s3://$LAB_BUCKET_NAME/$RAW_PREFIX/" --recursive --summarize --human-readable
+          envFrom:
+            - configMapRef:
+                name: s3-config
+            - configMapRef:
+                name: covid-sources
+            - secretRef:
+                name: s3-credentials
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          volumeMounts:
+            - name: staging
+              mountPath: /staging
+              readOnly: true
