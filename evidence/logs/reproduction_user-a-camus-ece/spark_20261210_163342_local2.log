@@ -1,0 +1,181 @@
+namespace=user-a-camus-ece date=2026-12-10 16:33:42 UTC master=local[2]
+hadoop-aws-3.5.0.jar
+/opt/spark/python/lib/pyspark.zip/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/10 16:33:51 INFO SparkContext: Running Spark version 4.3.0
+26/12/10 16:33:51 INFO SparkContext: OS info Linux, 7.0.0-29-generic, amd64
+26/12/10 16:33:51 INFO SparkContext: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/10 16:33:51 INFO ResourceUtils: ==============================================================
+26/12/10 16:33:51 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/10 16:33:51 INFO ResourceUtils: ==============================================================
+26/12/10 16:33:51 INFO SparkContext: Submitted application: bigdata-project-covid-waves
+26/12/10 16:33:51 INFO SecurityManager: Changing view acls to: onyxia
+26/12/10 16:33:51 INFO SecurityManager: Changing modify acls to: onyxia
+26/12/10 16:33:51 INFO SecurityManager: Changing view acls groups to: onyxia
+26/12/10 16:33:51 INFO SecurityManager: Changing modify acls groups to: onyxia
+26/12/10 16:33:51 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: onyxia groups with view permissions: EMPTY; users with modify permissions: onyxia; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/10 16:33:51 INFO Utils: Successfully started service 'sparkDriver' on port 44885.
+26/12/10 16:33:51 INFO SparkEnv: Registering MapOutputTracker
+26/12/10 16:33:51 INFO SparkEnv: Registering BlockManagerMaster
+26/12/10 16:33:51 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/10 16:33:51 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/10 16:33:51 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/10 16:33:52 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-9efb6efe-1c57-4324-807a-00a285ccb024
+26/12/10 16:33:52 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/10 16:33:52 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/10 16:33:52 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/10 16:33:52 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/10 16:33:52 INFO ResourceProfile: Limiting resource is cpu
+26/12/10 16:33:52 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/10 16:33:52 INFO SecurityManager: Changing view acls to: onyxia
+26/12/10 16:33:52 INFO SecurityManager: Changing modify acls to: onyxia
+26/12/10 16:33:52 INFO SecurityManager: Changing view acls groups to: onyxia
+26/12/10 16:33:52 INFO SecurityManager: Changing modify acls groups to: onyxia
+26/12/10 16:33:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: onyxia groups with view permissions: EMPTY; users with modify permissions: onyxia; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/10 16:33:52 INFO StreamingShuffleManager: Using StreamingShuffleManager
+26/12/10 16:33:52 INFO Executor: Starting executor ID driver on host vscode-pyspark-499739-0.vscode-pyspark-499739.user-a-camus-ece.svc.cluster.local
+26/12/10 16:33:52 INFO Executor: Running Spark version 4.3.0
+26/12/10 16:33:52 INFO Executor: OS info Linux, 7.0.0-29-generic, amd64
+26/12/10 16:33:52 INFO Executor: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/10 16:33:52 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/10 16:33:52 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4d03afd8 for default.
+26/12/10 16:33:52 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 46269.
+26/12/10 16:33:52 INFO NettyBlockTransferService: Server created on vscode-pyspark-499739-0.vscode-pyspark-499739.user-a-camus-ece.svc.cluster.local:46269
+26/12/10 16:33:52 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/10 16:33:52 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, vscode-pyspark-499739-0.vscode-pyspark-499739.user-a-camus-ece.svc.cluster.local, 46269, None)
+26/12/10 16:33:52 INFO BlockManagerMasterEndpoint: Registering block manager vscode-pyspark-499739-0.vscode-pyspark-499739.user-a-camus-ece.svc.cluster.local:46269 with 434.4 MiB RAM, BlockManagerId(driver, vscode-pyspark-499739-0.vscode-pyspark-499739.user-a-camus-ece.svc.cluster.local, 46269, None)
+26/12/10 16:33:52 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, vscode-pyspark-499739-0.vscode-pyspark-499739.user-a-camus-ece.svc.cluster.local, 46269, None)
+26/12/10 16:33:52 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, vscode-pyspark-499739-0.vscode-pyspark-499739.user-a-camus-ece.svc.cluster.local, 46269, None)
+[pipeline] run_id=20261210T163357Z master=local[2] namespace=user-a-camus-ece
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[pipeline] REPORT {
+ "run_id": "20261210T163357Z",
+ "master": "local[2]",
+ "spark_version": "4.3.0",
+ "namespace": "user-a-camus-ece",
+ "raw": "s3a://user-a-camus-ece/project/raw",
+ "out": "s3a://user-a-camus-ece/project",
+ "quality": {
+  "raw_confirmed_rows": 289,
+  "raw_confirmed_columns": 1147,
+  "raw_deaths_rows": 289,
+  "raw_deaths_columns": 1147,
+  "long_cells_confirmed": 330327,
+  "unparseable_values": 0,
+  "null_values": 0,
+  "unparseable_dates": 0,
+  "date_min": "2020-01-22",
+  "date_max": "2023-03-09",
+  "n_days": 1143,
+  "n_series": 289,
+  "series_missing_coordinates": 2,
+  "duplicate_series_keys": 0,
+  "rows_only_in_one_file": 0,
+  "rows_deaths_greater_than_cases": 1369,
+  "quarantined_series": [
+   {
+    "province": "",
+    "country": "Antarctica",
+    "reason": "no_population"
+   },
+   {
+    "province": "Diamond Princess",
+    "country": "Canada",
+    "reason": "no_population"
+   },
+   {
+    "province": "Grand Princess",
+    "country": "Canada",
+    "reason": "no_population"
+   },
+   {
+    "province": "Repatriated Travellers",
+    "country": "Canada",
+    "reason": "no_lookup_match_no_population"
+   },
+   {
+    "province": "Unknown",
+    "country": "China",
+    "reason": "no_population"
+   },
+   {
+    "province": "",
+    "country": "Diamond Princess",
+    "reason": "no_lookup_match_no_population"
+   },
+   {
+    "province": "",
+    "country": "MS Zaandam",
+    "reason": "no_lookup_match_no_population"
+   },
+   {
+    "province": "",
+    "country": "Summer Olympics 2020",
+    "reason": "no_lookup_match_no_population"
+   },
+   {
+    "province": "",
+    "country": "Winter Olympics 2022",
+    "reason": "no_lookup_match_no_population"
+   }
+  ],
+  "quarantined_rows": 10287,
+  "silver_rows": 224028,
+  "n_countries": 196,
+  "country_days_with_case_correction": 170,
+  "countries_with_case_correction": 84,
+  "country_days_with_death_correction": 198,
+  "country_days_zero_new_cases": 79658,
+  "largest_case_correction": {
+   "country": "France",
+   "date": "2021-05-20",
+   "value": -348840
+  },
+  "gold_rows": 196,
+  "countries_peak_changed_by_cleaning": 1
+ },
+ "timings": {
+  "transform_s": 234.27,
+  "write_s": 25.09,
+  "total_s": 259.36
+ }
+}
+[pipeline] top 10 countries (population >= 1M) by peak of new cases / 100k / day (7-day avg):
++------------------+------------+----------+-------------+-----------+-------+
+|rank_peak_per_100k|country     |peak_date |peak_per_100k|total_cases|cfr_pct|
++------------------+------------+----------+-------------+-----------+-------+
+|1                 |Israel      |2022-01-25|1177.34      |4803824    |0.257  |
+|2                 |Denmark     |2022-02-13|791.9721     |3451036    |0.242  |
+|3                 |Korea, South|2022-03-17|789.9435     |30615522   |0.111  |
+|4                 |Slovenia    |2022-02-03|730.2582     |1331707    |0.531  |
+|5                 |Netherlands |2022-02-11|718.0126     |8712835    |0.272  |
+|6                 |Portugal    |2022-01-31|608.8576     |5570473    |0.472  |
+|7                 |Georgia     |2022-02-06|543.7214     |1827537    |0.929  |
+|8                 |France      |2022-01-25|538.7168     |39866718   |0.417  |
+|9                 |Latvia      |2022-02-14|522.7057     |976255     |0.642  |
+|10                |Estonia     |2022-02-06|520.8613     |615433     |0.479  |
++------------------+------------+----------+-------------+-----------+-------+
+only showing top 10 rows
+[pipeline] France:
+-RECORD 0------------------------------
+ country                  | France     
+ iso3                     | FRA        
+ population               | 68128061   
+ n_provinces              | 12         
+ total_cases              | 39866718   
+ total_deaths             | 166176     
+ first_case_date          | 2020-01-24 
+ n_case_corrections       | 12         
+ case_correction_volume   | -453138    
+ peak_date                | 2022-01-25 
+ peak_new_cases_7d        | 367017.29  
+ peak_per_100k            | 538.7168   
+ naive_peak_date          | 2022-01-25 
+ cfr_pct                  | 0.417      
+ small_population         | false      
+ peak_changed_by_cleaning | false      
+ rank_peak_per_100k       | 8          
+
+end date=2026-12-10 16:38:32 UTC wall_clock_s=290
