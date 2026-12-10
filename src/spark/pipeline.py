@@ -242,7 +242,7 @@ def main():
 
     print("[pipeline] REPORT " + json.dumps(report, default=str, indent=1))
     print("[pipeline] top 10 countries (population >= 1M) by peak of new cases / 100k / day (7-day avg):")
-    ranked.orderBy("rank_peak_per_100k").select(
+    gold.filter(F.col("rank_peak_per_100k").isNotNull()).orderBy("rank_peak_per_100k").select(
         "rank_peak_per_100k", "country", "peak_date", "peak_per_100k", "total_cases", "cfr_pct").show(10, False)
     print("[pipeline] France:")
     gold.filter("country = 'France'").show(truncate=False, vertical=True)
