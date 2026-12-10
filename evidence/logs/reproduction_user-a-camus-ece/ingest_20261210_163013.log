@@ -1,0 +1,27 @@
+namespace=user-a-camus-ece date=2026-12-10 16:30:13 UTC
+NAME         STATUS     COMPLETIONS   DURATION   AGE   CONTAINERS   IMAGES                   SELECTOR
+ingest-raw   Complete   1/1           36s        36s   upload       amazon/aws-cli:2.22.35   batch.kubernetes.io/controller-uid=bd8f7446-ece5-4429-a01b-c85efb852849
+NAME               READY   STATUS      RESTARTS   AGE   IP           NODE         NOMINATED NODE   READINESS GATES
+ingest-raw-tl6sc   0/1     Completed   0          36s   10.0.0.163   compute-03   <none>           <none>
+--- logs initContainer download
+download https://raw.githubusercontent.com/CSSEGISandData/COVID-19/4360e50239b4eb6b22f3a1759323748f36752177/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_confirmed_global.csv
+download https://raw.githubusercontent.com/CSSEGISandData/COVID-19/4360e50239b4eb6b22f3a1759323748f36752177/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_deaths_global.csv
+download https://raw.githubusercontent.com/CSSEGISandData/COVID-19/4360e50239b4eb6b22f3a1759323748f36752177/csse_covid_19_data/UID_ISO_FIPS_LookUp_Table.csv
+source_commit=4360e50239b4eb6b22f3a1759323748f36752177
+downloaded_at=2026-12-10T16:29:44Z
+80bbd734ae7547dac8915d0960d01f43975c817bcddebebd19c026718a1368db 416410 UID_ISO_FIPS_LookUp_Table.csv
+e6234a59eec4359d2577358b5220e1a7e3da74c162913cdb7d882db1413f98c2 1819904 time_series_covid19_confirmed_global.csv
+4e87757a3e059c45650a1e1856614f8e339ee3c70653c378a7ba6f7b0ee8c72e 1255258 time_series_covid19_deaths_global.csv
+--- logs container upload
+job started 2026-12-10T16:29:59Z namespace=user-a-camus-ece
+Completed 417 Bytes/3.3 MiB (1.5 KiB/s) with 4 file(s) remainingupload: ../staging/MANIFEST.txt to s3://user-a-camus-ece/project/raw/MANIFEST.txt
+Completed 417 Bytes/3.3 MiB (1.5 KiB/s) with 3 file(s) remainingCompleted 256.4 KiB/3.3 MiB (513.2 KiB/s) with 3 file(s) remainingCompleted 512.4 KiB/3.3 MiB (913.8 KiB/s) with 3 file(s) remainingCompleted 768.4 KiB/3.3 MiB (1.3 MiB/s) with 3 file(s) remaining  Completed 1.0 MiB/3.3 MiB (1.5 MiB/s) with 3 file(s) remaining    Completed 1.3 MiB/3.3 MiB (1.8 MiB/s) with 3 file(s) remaining    Completed 1.5 MiB/3.3 MiB (2.2 MiB/s) with 3 file(s) remaining    Completed 1.8 MiB/3.3 MiB (2.3 MiB/s) with 3 file(s) remaining    Completed 2.0 MiB/3.3 MiB (2.6 MiB/s) with 3 file(s) remaining    Completed 2.3 MiB/3.3 MiB (2.9 MiB/s) with 3 file(s) remaining    Completed 2.5 MiB/3.3 MiB (3.2 MiB/s) with 3 file(s) remaining    Completed 2.8 MiB/3.3 MiB (3.5 MiB/s) with 3 file(s) remaining    Completed 2.9 MiB/3.3 MiB (3.4 MiB/s) with 3 file(s) remaining    upload: ../staging/UID_ISO_FIPS_LookUp_Table.csv to s3://user-a-camus-ece/project/raw/UID_ISO_FIPS_LookUp_Table.csv
+Completed 2.9 MiB/3.3 MiB (3.4 MiB/s) with 2 file(s) remainingCompleted 3.1 MiB/3.3 MiB (3.6 MiB/s) with 2 file(s) remainingupload: ../staging/time_series_covid19_deaths_global.csv to s3://user-a-camus-ece/project/raw/time_series_covid19_deaths_global.csv
+Completed 3.1 MiB/3.3 MiB (3.6 MiB/s) with 1 file(s) remainingCompleted 3.3 MiB/3.3 MiB (3.6 MiB/s) with 1 file(s) remainingupload: ../staging/time_series_covid19_confirmed_global.csv to s3://user-a-camus-ece/project/raw/time_series_covid19_confirmed_global.csv
+2026-12-10 16:30:03  417 Bytes project/raw/MANIFEST.txt
+2026-12-10 16:30:04  406.7 KiB project/raw/UID_ISO_FIPS_LookUp_Table.csv
+2026-12-10 16:30:04    1.7 MiB project/raw/time_series_covid19_confirmed_global.csv
+2026-12-10 16:30:04    1.2 MiB project/raw/time_series_covid19_deaths_global.csv
+
+Total Objects: 4
+   Total Size: 3.3 MiB
