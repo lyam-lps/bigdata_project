@@ -1,0 +1,132 @@
+namespace=user-l-lapous-ece date=2026-12-09 14:39:07 UTC master=local[2]
+hadoop-aws-3.4.2.jar
+[pipeline] run_id=20261209T143922Z master=local[2] namespace=user-l-lapous-ece
+[pipeline] REPORT {
+ "run_id": "20261209T143922Z",
+ "master": "local[2]",
+ "spark_version": "4.1.1",
+ "namespace": "user-l-lapous-ece",
+ "raw": "s3a://user-l-lapous-ece/project/raw",
+ "out": "s3a://user-l-lapous-ece/project",
+ "quality": {
+  "raw_confirmed_rows": 289,
+  "raw_confirmed_columns": 1147,
+  "raw_deaths_rows": 289,
+  "raw_deaths_columns": 1147,
+  "long_cells_confirmed": 330327,
+  "unparseable_values": 0,
+  "null_values": 0,
+  "unparseable_dates": 0,
+  "date_min": "2020-01-22",
+  "date_max": "2023-03-09",
+  "n_days": 1143,
+  "n_series": 289,
+  "series_missing_coordinates": 2,
+  "duplicate_series_keys": 0,
+  "rows_only_in_one_file": 0,
+  "rows_deaths_greater_than_cases": 1369,
+  "quarantined_series": [
+   {
+    "province": "",
+    "country": "Antarctica",
+    "reason": "no_population"
+   },
+   {
+    "province": "Diamond Princess",
+    "country": "Canada",
+    "reason": "no_population"
+   },
+   {
+    "province": "Grand Princess",
+    "country": "Canada",
+    "reason": "no_population"
+   },
+   {
+    "province": "Repatriated Travellers",
+    "country": "Canada",
+    "reason": "no_lookup_match_no_population"
+   },
+   {
+    "province": "Unknown",
+    "country": "China",
+    "reason": "no_population"
+   },
+   {
+    "province": "",
+    "country": "Diamond Princess",
+    "reason": "no_lookup_match_no_population"
+   },
+   {
+    "province": "",
+    "country": "MS Zaandam",
+    "reason": "no_lookup_match_no_population"
+   },
+   {
+    "province": "",
+    "country": "Summer Olympics 2020",
+    "reason": "no_lookup_match_no_population"
+   },
+   {
+    "province": "",
+    "country": "Winter Olympics 2022",
+    "reason": "no_lookup_match_no_population"
+   }
+  ],
+  "quarantined_rows": 10287,
+  "silver_rows": 224028,
+  "n_countries": 196,
+  "country_days_with_case_correction": 170,
+  "countries_with_case_correction": 84,
+  "country_days_with_death_correction": 198,
+  "country_days_zero_new_cases": 79658,
+  "largest_case_correction": {
+   "country": "France",
+   "date": "2021-05-20",
+   "value": -348840
+  },
+  "gold_rows": 196,
+  "countries_peak_changed_by_cleaning": 1
+ },
+ "timings": {
+  "transform_s": 266.7,
+  "write_s": 27.62,
+  "total_s": 294.32
+ }
+}
+[pipeline] top 10 countries (population >= 1M) by peak of new cases / 100k / day (7-day avg):
++------------------+------------+----------+-------------+-----------+-------+
+|rank_peak_per_100k|country     |peak_date |peak_per_100k|total_cases|cfr_pct|
++------------------+------------+----------+-------------+-----------+-------+
+|1                 |Israel      |2022-01-25|1177.34      |4803824    |0.257  |
+|2                 |Denmark     |2022-02-13|791.9721     |3451036    |0.242  |
+|3                 |Korea, South|2022-03-17|789.9435     |30615522   |0.111  |
+|4                 |Slovenia    |2022-02-03|730.2582     |1331707    |0.531  |
+|5                 |Netherlands |2022-02-11|718.0126     |8712835    |0.272  |
+|6                 |Portugal    |2022-01-31|608.8576     |5570473    |0.472  |
+|7                 |Georgia     |2022-02-06|543.7214     |1827537    |0.929  |
+|8                 |France      |2022-01-25|538.7168     |39866718   |0.417  |
+|9                 |Latvia      |2022-02-14|522.7057     |976255     |0.642  |
+|10                |Estonia     |2022-02-06|520.8613     |615433     |0.479  |
++------------------+------------+----------+-------------+-----------+-------+
+only showing top 10 rows
+[pipeline] France:
+-RECORD 0------------------------------
+ country                  | France     
+ iso3                     | FRA        
+ population               | 68128061   
+ n_provinces              | 12         
+ total_cases              | 39866718   
+ total_deaths             | 166176     
+ first_case_date          | 2020-01-24 
+ n_case_corrections       | 12         
+ case_correction_volume   | -453138    
+ peak_date                | 2022-01-25 
+ peak_new_cases_7d        | 367017.29  
+ peak_per_100k            | 538.7168   
+ naive_peak_date          | 2022-01-25 
+ cfr_pct                  | 0.417      
+ small_population         | false      
+ peak_changed_by_cleaning | false      
+ rank_peak_per_100k       | 8          
+
+end date=2026-12-09 14:45:25 UTC wall_clock_s=378

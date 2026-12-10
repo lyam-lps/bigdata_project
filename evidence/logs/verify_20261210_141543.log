@@ -1,0 +1,22 @@
+[verify] namespace=user-l-lapous-ece date=2026-12-10 14:15:44 UTC duckdb=1.5.5
+Traceback (most recent call last):
+  File "/home/onyxia/work/bigdata_project/src/verify/verify_duckdb.py", line 123, in <module>
+    main()
+    ~~~~^^
+  File "/home/onyxia/work/bigdata_project/src/verify/verify_duckdb.py", line 87, in main
+    con.execute(stmt)
+    ~~~~~~~~~~~^^^^^^
+_duckdb.HTTPException: HTTP Error: HTTP GET error reading 'https://s3.seaweedfs.adm.adaltas.cloud/user-l-lapous-ece/project/raw/UID_ISO_FIPS_LookUp_Table.csv' in region 'us-east-1' (HTTP 403 Forbidden)
+
+InvalidAccessKeyId: The access key ID you provided does not exist in our records.
+
+Authentication Failure - this is usually caused by invalid or missing credentials.
+* Credentials are provided, but they did not work.
+* See https://duckdb.org/docs/stable/extensions/httpfs/s3api.html
+
+Authentication Failure - this is usually caused by invalid or missing credentials.
+* Credentials are provided, but they did not work.
+* See https://duckdb.org/docs/stable/extensions/httpfs/s3api.html
+
+LINE 5: FROM read_csv('s3://user-l-lapous-ece/project/raw/UID_ISO_FIPS_L...
+             ^

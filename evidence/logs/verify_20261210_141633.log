@@ -1,0 +1,11 @@
+[verify] namespace=user-l-lapous-ece date=2026-12-10 14:16:34 UTC duckdb=1.5.5
+[verify] independent recomputation from raw: 3.64 s
+[verify] countries: duckdb=196 spark=196
+[verify] France  duckdb=(datetime.date(2022, 1, 25), 538.7168, 39866718, 166176) spark=(datetime.date(2022, 1, 25), 538.7168, 39866718, 166176)
+[verify] Israel  duckdb=(datetime.date(2022, 1, 25), 1177.34, 4803824, 12329) spark=(datetime.date(2022, 1, 25), 1177.34, 4803824, 12329)
+[verify] US      duckdb=(datetime.date(2022, 1, 15), 244.9303, 103802702, 1123836) spark=(datetime.date(2022, 1, 15), 244.9303, 103802702, 1123836)
+[verify] China   duckdb=(datetime.date(2022, 3, 4), 4.6854, 3381708, 18861) spark=(datetime.date(2022, 3, 4), 4.6854, 3381708, 18861)
+[verify] OK: the 196 countries match (peak date, peak per 100k, total cases, total deaths)
+[bench] namespace=user-l-lapous-ece date=2026-12-10 14:16:39 UTC repeat=5
+[bench] raw wide CSV    median=1.327s min=1.262s max=1.599s rows=201
+[bench] silver Parquet  median=0.157s min=0.150s max=0.385s rows=196
