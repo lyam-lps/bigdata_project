@@ -17,12 +17,11 @@
 ## Problem statement
 For each country, when did the strongest COVID-19 wave happen and how high was it (peak of the 7-day average of new cases per 100,000 inhabitants), and what was the apparent case fatality rate when JHU stopped reporting on 2023-03-09? The raw data is cumulative, has one column per day and contains retroactive corrections and non-country entities, which must be cleaned before the peak can be trusted. The result is checked by recomputing it from the raw files with a second engine.
 
-## S3 paths
-Bucket: `user-a-camus-ece` (namespace of the member who ran the pipeline).
-- Raw: `s3://user-a-camus-ece/project/raw/` (the 3 CSV files unchanged + `MANIFEST.txt`)
-- Processed, silver: `s3://user-a-camus-ece/project/silver/covid_daily_country/` and `.../silver/quarantine/` (Parquet)
-- Processed, gold (final dataset): `s3://user-a-camus-ece/project/gold/country_waves/` (Parquet) and `.../gold/country_waves_csv/`
-- Run reports (quality counts, timings): `s3://user-a-camus-ece/project/reports/run_id=<UTC time>/`
+Bucket: user-l-lapous-ece (namespace of the member who ran the pipeline). The same pipeline was also run from scratch in user-a-camus-ece and gave the same 196 countries (logs in evidence/logs/reproduction_user-a-camus-ece/).
+Raw: s3://user-l-lapous-ece/project/raw/ (the 3 CSV files unchanged + MANIFEST.txt)
+Processed, silver: s3://user-l-lapous-ece/project/silver/covid_daily_country/ and .../silver/quarantine/ (Parquet)
+Processed, gold (final dataset): s3://user-l-lapous-ece/project/gold/country_waves/ (Parquet) and .../gold/country_waves_csv/
+Run reports (quality counts, timings): s3://user-l-lapous-ece/project/reports/run_id=<UTC time>/
 
 ## Reproduction
 In the terminal of the `vscode-pyspark` service, after pasting the Onyxia credentials script:
